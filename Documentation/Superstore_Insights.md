@@ -9,7 +9,7 @@ Analysis of 9,994 retail transactions across the United States from 2014 to 2017
 * **Total Sales:** **$2.30M** ($2,297,201) across 5,009 orders.
 * **Total Net Profit:** **$286.40K** ($286,397).
 * **Overall Profit Margin:** **12.47%**.
-* **Average Order Value (AOV):** **$458.55** with 37,873 total units sold.
+* **Average Order Value (AOV):** **$458.61** with 37,873 total units sold.
 
 ---
 
@@ -34,7 +34,7 @@ Analysis of 9,994 retail transactions across the United States from 2014 to 2017
   * Total Sales: $114,880 | **Net Profit: -$3,473**
 * **Supplies Sub-Category:**
   * Total Sales: $46,674 | **Net Profit: -$1,189**
-* **Finding:** Eliminating or capping discounts on Tables and Bookcases at 15% would immediately inject **+$22,387** directly into enterprise net profit.
+* **Finding:** Eliminating or capping discounts on Tables, Bookcases, and Supplies at 15% would immediately recover **+$22,387** in enterprise net profit.
 
 ---
 

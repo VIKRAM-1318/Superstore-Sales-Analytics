@@ -40,7 +40,7 @@ CREATE TABLE sample_superstore (
 SELECT 
     ROUND(SUM(sales), 2) AS total_sales,
     ROUND(SUM(profit), 2) AS total_profit,
-    ROUND(SUM(profit) * 100.0 / SUM(sales), 2) AS overall_profit_margin_pct,
+    ROUND(SUM(profit) * 100.0 / NULLIF(SUM(sales), 0), 2) AS overall_profit_margin_pct,
     COUNT(DISTINCT order_id) AS total_orders,
     SUM(quantity) AS total_quantity_sold,
     ROUND(SUM(sales) / NULLIF(COUNT(DISTINCT order_id), 0), 2) AS average_order_value,
@@ -57,7 +57,7 @@ SELECT
     COUNT(DISTINCT order_id) AS orders_count,
     ROUND(SUM(sales), 2) AS region_sales,
     ROUND(SUM(profit), 2) AS region_profit,
-    ROUND(SUM(profit) * 100.0 / SUM(sales), 2) AS profit_margin_pct,
+    ROUND(SUM(profit) * 100.0 / NULLIF(SUM(sales), 0), 2) AS profit_margin_pct,
     ROUND(AVG(discount) * 100.0, 1) AS avg_discount_pct
 FROM sample_superstore
 GROUP BY region
@@ -70,7 +70,7 @@ SELECT
     COUNT(DISTINCT order_id) AS order_count,
     ROUND(SUM(sales), 2) AS state_sales,
     ROUND(SUM(profit), 2) AS state_profit,
-    ROUND(SUM(profit) * 100.0 / SUM(sales), 2) AS state_margin_pct
+    ROUND(SUM(profit) * 100.0 / NULLIF(SUM(sales), 0), 2) AS state_margin_pct
 FROM sample_superstore
 GROUP BY state, region
 ORDER BY state_sales DESC
@@ -97,7 +97,7 @@ SELECT
     category,
     ROUND(SUM(sales), 2) AS category_sales,
     ROUND(SUM(profit), 2) AS category_profit,
-    ROUND(SUM(profit) * 100.0 / SUM(sales), 2) AS category_margin_pct,
+    ROUND(SUM(profit) * 100.0 / NULLIF(SUM(sales), 0), 2) AS category_margin_pct,
     SUM(quantity) AS units_sold
 FROM sample_superstore
 GROUP BY category
@@ -109,7 +109,7 @@ SELECT
     subcategory,
     ROUND(SUM(sales), 2) AS subcategory_sales,
     ROUND(SUM(profit), 2) AS subcategory_profit,
-    ROUND(SUM(profit) * 100.0 / SUM(sales), 2) AS subcategory_margin_pct,
+    ROUND(SUM(profit) * 100.0 / NULLIF(SUM(sales), 0), 2) AS subcategory_margin_pct,
     ROUND(AVG(discount) * 100.0, 1) AS avg_discount_pct,
     CASE 
         WHEN SUM(profit) < 0 THEN '🔴 Severe Margin Bleed'

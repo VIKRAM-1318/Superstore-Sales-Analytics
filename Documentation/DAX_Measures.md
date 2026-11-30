@@ -61,5 +61,5 @@ This document catalogs the verified DAX calculations used in the **Superstore Sa
   ```
 * **Business Definition:** Mean revenue generated per processed customer order.
 * **Calculation Logic:** Total Sales divided by Total distinct Orders.
-* **Interpretation:** Average customer transaction is **$458.55**.
+* **Interpretation:** Average customer transaction is **$458.61**.
 * **Use Case:** B2B vs Consumer customer segmentation and basket building promotions.
